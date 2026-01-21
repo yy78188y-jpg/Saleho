@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الثانوية والموزونة</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    font-family: system-ui, Tahoma, Arial;
+    direction: rtl;
+    background:#f2f2f2;
+    margin:0; padding:20px;
+  }
+  .wrap{max-width:900px; margin:auto;}
+  .tabs{display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;}
+  .tab{
+    padding:10px 18px;
+    border-radius:8px;
+    background:#ddd;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .tab.active{background:#111; color:#fff;}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  
+  .card{
+    background:#fff;
+    border-radius:14px;
+    padding:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-bottom:20px;
+  }
+  .card h3{margin:0 0 10px 0}
+  .weight{font-size:13px; color:#666; margin-bottom:14px}
+  .field{margin-bottom:12px}
+  label{font-size:13px; color:#555}
+  input.num{
+    width:100%; border:none; outline:none;
+    border-bottom:2px solid #ddd;
+    padding:10px 2px; font-size:22px;
+  }
+  input.num:focus{border-bottom-color:#111}
+  .score{
+    font-size:44px; font-weight:700; letter-spacing:1px;
+    margin-bottom:8px;
+  }
+  .sub{opacity:.8; font-size:14px; margin-bottom:10px;}
+  .note{
+    margin-top:14px; font-size:16px; color:#333;
+    background:#fafafa; border-radius:10px; padding:12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- التبويبات -->
+  <div class="tabs">
+    <div class="tab active" data-tab="tab1">ثانوية</div>
+    <div class="tab" data-tab="tab2">الموزونة</div>
+  </div>
+
+  <!-- تبويب الثانوية -->
+  <div class="tab-content active" id="tab1">
+    <div class="card">
+      <h1>معدل الثانوية</h1>
+      <div class="sub">الموقع تحت التجربة</div>
+      <div class="score" id="total1">0.00 %</div>
+      <div class="note" id="message1">أدخل درجاتك ليحسب المعدل ويعطيك التحفيز 🎯</div>
+    </div>
+
+    <div class="card">
+      <h3>أولى ثانوي</h3>
+      <div class="weight">20%</div>
+      <div class="field">
+        <label>الدرجة</label>
+        <input class="num" type="number" id="first" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ثاني ثانوي</h3>
+      <div class="weight">40%</div>
+      <div class="field">
+        <label>الدرجة</label>
+        <input class="num" type="number" id="second" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ثالث ثانوي</h3>
+      <div class="weight">40% (مقسمة)</div>
+      <div class="field">
+        <label>الترم الأول (50%)</label>
+        <input class="num" type="number" id="t1" min="0" max="100">
+      </div>
+      <div class="field">
+        <label>الترم الثاني (50%)</label>
+        <input class="num" type="number" id="t2" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="sub">تم إنشاء هذا الموقع بواسطة: صالح محمد المنتشري</div>
+  </div>
+
+  <!-- تبويب الموزونة -->
+  <div class="tab-content" id="tab2">
+    <div class="card">
+      <h1>حساب الموزونة</h1>
+      <div class="sub">الموقع تحت التجربة</div>
+      <div class="score" id="total2">0.00 %</div>
+      <div class="note" id="message2">أدخل الدرجات ليحسب الموزونة مباشرة 🎯</div>
+    </div>
+
+    <div class="card">
+      <h3>الثانوية</h3>
+      <div class="weight">30%</div>
+      <div class="field">
+        <label>الدرجة</label>
+        <input class="num" type="number" id="sec_high" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>القدرات</h3>
+      <div class="weight">30%</div>
+      <div class="field">
+        <label>الدرجة</label>
+        <input class="num" type="number" id="qdrat" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>التحصيلي</h3>
+      <div class="weight">40%</div>
+      <div class="field">
+        <label>الدرجة</label>
+        <input class="num" type="number" id="tahseli" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="sub">تم إنشاء هذا الموقع بواسطة: صالح محمد المنتشري</div>
+  </div>
+</div>
+
+<script>
+  // تبويبات
+  const tabs = document.querySelectorAll(".tab");
+  const contents = document.querySelectorAll(".tab-content");
+  tabs.forEach(tab=>{
+    tab.addEventListener("click",()=>{
+      tabs.forEach(t=>t.classList.remove("active"));
+      tab.classList.add("active");
+      const target = tab.dataset.tab;
+      contents.forEach(c=>{
+        c.id===target ? c.classList.add("active") : c.classList.remove("active");
+      });
+    });
+  });
+
+  // الثانوية
+  const first  = document.getElementById("first");
+  const second = document.getElementById("second");
+  const t1     = document.getElementById("t1");
+  const t2     = document.getElementById("t2");
+  const total1 = document.getElementById("total1");
+  const message1 = document.getElementById("message1");
+
+  [first,second,t1,t2].forEach(i=>i.addEventListener("input",()=>{
+    const val1 = parseFloat(first.value)||0;
+    const val2 = parseFloat(second.value)||0;
+    const val3 = (parseFloat(t1.value)0 + parseFloat(t2.value)0)/2;
+    const total = val1*0.2 + val2*0.4 + val3*0.4;
+    total1.textContent = total.toFixed(2)+" %";
+
+    let msg = "";
+    if(total<75) msg = "🔴 شد حيلك وحاول ترفع درجاتك";
+    else if(total<85) msg = "🟠 ممتاز";
+    else if(total<90) msg = "🟢 ممتاز يا بطل";
+    else msg = "🌟 ممتاز، وفقك الله وسدد خطاك";
+    message1.textContent = msg;
+  }));
+
+  // الموزونة
+  const sec_high = document.getElementById("sec_high");
+  const qdrat    = document.getElementById("qdrat");
+  const tahseli  = document.getElementById("tahseli");
+  const total2   = document.getElementById("total2");
+  const message2 = document.getElementById("message2");
+
+  [sec_high,qdrat,tahseli].forEach(i=>i.addEventListener("input",()=>{
+    const s = parseFloat(sec_high.value)||0;
+    const q = parseFloat(qdrat.value)||0;
+    const t = parseFloat(tahseli.value)||0;
+    const total = s*0.3 + q*0.3 + t*0.4;
+    total2.textContent = total.toFixed(2)+" %";
+
+    let msg = "";
+    if(total<75) msg = "🔴 شد حيلك وحاول ترفع درجاتك";
+    else if(total<85) msg = "🟠 ممتاز";
+    else if(total<90) msg = "🟢 ممتاز يا بطل";
+    else msg = "🌟 ممتاز، وفقك الله وسدد خطاك";
+    message2.textContent = msg;
+  }));
+</script>
+
+</body>
+      </html>
